@@ -69,6 +69,22 @@ ad_manager_client = ad_manager.AdManagerClient.LoadFromStorage()
 ad_manager_client = ad_manager.AdManagerClient.LoadFromStorage('C:\My\Directory\googleads.yaml')
 ```
 
+#### Using service account credentials from a dictionary
+
+If you already have the service account key as a Python dictionary
+(`service_account_info`), for example from a secret manager, you can create
+the client without writing the key to disk.
+
+```python
+from google.oauth2 import service_account
+from googleads import ad_manager, oauth2
+
+credentials = service_account.Credentials.from_service_account_info(
+    service_account_info, scopes=[oauth2.GetAPIScope('ad_manager')])
+ad_manager_client = ad_manager.AdManagerClient(
+    oauth2.GoogleCredentialsClient(credentials), 'My Ad Manager App')
+```
+
 ## Where do I submit bug reports and/or feature requests?
 
 If you have issues directly related to the client library, use the [issue
